@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Cenik izmišljenega frizerskega salona.">
+  <meta name="theme-color" content="#0b0b0c">
   <title>Cenik | Pemi Hairstyle (demo)</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="slog.css">
@@ -12,55 +13,75 @@
 <body>
   <p class="demo">DEMO: izmišljen salon za predstavitev sistema Na VRSTO. Ne vnašajte pravih podatkov.</p>
   <header>
-    <a class="ime" href="index.html">Pemi Hairstyle <span>(demo)</span></a>
+    <a class="ime" href="index.html">Pemi <span class="zlato">Hairstyle</span> <small>(demo)</small></a>
     <nav aria-label="Glavni meni">
       <ul>
         <li><a href="index.html">O salonu</a></li>
         <li><a href="cenik.html" aria-current="page">Cenik</a></li>
         <li><a href="ekipa.html">Ekipa</a></li>
         <li><a href="kontakt.html">Kontakt</a></li>
-        <li><a class="gumb" href="rezervacija.html">Rezerviraj termin</a></li>
+        <li><a class="gumb" href="rezervacija.html">Rezerviraj</a></li>
       </ul>
     </nav>
   </header>
   <main>
-    <h1>Cenik</h1>
-    <p>Cene so končne in enake kot v obrazcu za rezervacijo.</p>
-    <div class="cenik">
-      <table>
-        <caption>Striženje</caption>
-        <thead><tr><th scope="col">Storitev</th><th scope="col">Trajanje</th><th scope="col">Cena</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Žensko striženje</th><td>45 min</td><td>32 €</td></tr>
-          <tr><th scope="row">Moško striženje</th><td>30 min</td><td>19 €</td></tr>
-          <tr><th scope="row">Otroško striženje</th><td>30 min</td><td>15 €</td></tr>
-          <tr><th scope="row">Fen frizura</th><td>30 min</td><td>22 €</td></tr>
-        </tbody>
-      </table>
-      <table>
-        <caption>Barvanje</caption>
-        <thead><tr><th scope="col">Storitev</th><th scope="col">Trajanje</th><th scope="col">Cena</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Barvanje narastka</th><td>90 min</td><td>45 €</td></tr>
-          <tr><th scope="row">Barvanje celih las</th><td>120 min</td><td>62 €</td></tr>
-          <tr><th scope="row">Prameni</th><td>150 min</td><td>79 €</td></tr>
-          <tr><th scope="row">Preliv</th><td>60 min</td><td>34 €</td></tr>
-        </tbody>
-      </table>
-      <table>
-        <caption>Nega</caption>
-        <thead><tr><th scope="col">Storitev</th><th scope="col">Trajanje</th><th scope="col">Cena</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Globinska nega</th><td>30 min</td><td>18 €</td></tr>
-          <tr><th scope="row">Masaža lasišča</th><td>30 min</td><td>16 €</td></tr>
-        </tbody>
-      </table>
+    <div class="sirina stran">
+      <div class="uvodnik">
+        <p class="nadnaslov vstop">Storitve</p>
+        <h1 class="vstop">Cenik</h1>
+        <p class="vstop">Cene so končne in enake kot v obrazcu za rezervacijo.</p>
+      </div>
+      <div class="cenik">
+        <div class="kartica razkrij">
+          <table>
+            <caption>Striženje</caption>
+            <thead><tr><th scope="col">Storitev</th><th scope="col">Trajanje</th><th scope="col">Cena</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Žensko striženje</th><td>45 min</td><td>32 €</td></tr>
+              <tr><th scope="row">Moško striženje</th><td>30 min</td><td>19 €</td></tr>
+              <tr><th scope="row">Otroško striženje</th><td>30 min</td><td>15 €</td></tr>
+              <tr><th scope="row">Fen frizura</th><td>30 min</td><td>22 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="kartica razkrij">
+          <table>
+            <caption>Barvanje</caption>
+            <thead><tr><th scope="col">Storitev</th><th scope="col">Trajanje</th><th scope="col">Cena</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Barvanje narastka</th><td>90 min</td><td>45 €</td></tr>
+              <tr><th scope="row">Barvanje celih las</th><td>120 min</td><td>62 €</td></tr>
+              <tr><th scope="row">Prameni</th><td>150 min</td><td>79 €</td></tr>
+              <tr><th scope="row">Preliv</th><td>60 min</td><td>34 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="kartica razkrij">
+          <table>
+            <caption>Nega</caption>
+            <thead><tr><th scope="col">Storitev</th><th scope="col">Trajanje</th><th scope="col">Cena</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Globinska nega</th><td>30 min</td><td>18 €</td></tr>
+              <tr><th scope="row">Masaža lasišča</th><td>30 min</td><td>16 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gumbi"><a class="gumb" href="rezervacija.html">Rezerviraj termin</a></div>
     </div>
-    <p><a class="gumb" href="rezervacija.html">Rezerviraj termin</a></p>
   </main>
   <footer>
-    <p><strong>Pemi Hairstyle (demo)</strong> ne obstaja. Imena, cene, naslov in telefonska številka so izmišljeni.</p>
-    <p>Stran ne uporablja piškotkov. Obrazec za rezervacijo prikaže sistem Na VRSTO.</p>
+    <div>
+      <div>
+        <p class="ime">Pemi <span class="zlato">Hairstyle</span> <small>(demo)</small></p>
+        <p>Izmišljena ulica 1, 0000 Primerovo</p>
+      </div>
+      <p>Pon–pet 8.00–19.00<br>Sob 8.00–13.00<br>Ned in prazniki zaprto</p>
+      <div class="opomba">
+        <p>Salon ne obstaja. Imena, cene, naslov in telefonska številka so izmišljeni.</p>
+        <p>Stran ne uporablja piškotkov. Rezervacije omogoča Na VRSTO.</p>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

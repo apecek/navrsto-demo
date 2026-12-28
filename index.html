@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Izmišljen frizerski salon za predstavitev sistema Na VRSTO.">
+  <meta name="theme-color" content="#0b0b0c">
   <title>O salonu | Pemi Hairstyle (demo)</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="slog.css">
@@ -12,52 +13,157 @@
 <body>
   <p class="demo">DEMO: izmišljen salon za predstavitev sistema Na VRSTO. Ne vnašajte pravih podatkov.</p>
   <header>
-    <a class="ime" href="index.html">Pemi Hairstyle <span>(demo)</span></a>
+    <a class="ime" href="index.html">Pemi <span class="zlato">Hairstyle</span> <small>(demo)</small></a>
     <nav aria-label="Glavni meni">
       <ul>
         <li><a href="index.html" aria-current="page">O salonu</a></li>
         <li><a href="cenik.html">Cenik</a></li>
         <li><a href="ekipa.html">Ekipa</a></li>
         <li><a href="kontakt.html">Kontakt</a></li>
-        <li><a class="gumb" href="rezervacija.html">Rezerviraj termin</a></li>
+        <li><a class="gumb" href="rezervacija.html">Rezerviraj</a></li>
       </ul>
     </nav>
   </header>
   <main>
     <section class="uvod">
-      <div>
-        <h1>Lasje, ki se vam ne postavljajo po robu</h1>
-        <p>Striženje, barvanje in nega v majhnem salonu s štirimi frizerji. Prosti termini so na spletu, zato vam ni treba klicati.</p>
-        <p><a class="gumb" href="rezervacija.html">Rezerviraj termin</a> <a href="cenik.html">Poglej cenik</a></p>
+      <div class="sirina">
+        <svg class="krog" viewBox="0 0 420 420" aria-hidden="true" focusable="false">
+          <circle cx="210" cy="210" r="200" fill="none" stroke="#c8a96a" stroke-dasharray="2 10"/>
+          <circle cx="210" cy="210" r="150" fill="none" stroke="#3a362f"/>
+          <circle cx="210" cy="10" r="6" fill="#c8a96a"/>
+        </svg>
+        <p class="nadnaslov vstop">Frizerski salon · Primerovo</p>
+        <h1 class="vstop"><span>Lasje, ki</span> <span class="zlato">pripovedujejo</span> <span>vašo zgodbo.</span></h1>
+        <p class="vstop">Striženje, barvanje in nega v mirnem prostoru, kjer si vzamemo čas. Termin si izberete sami, ob katerikoli uri dneva.</p>
+        <div class="gumbi vstop">
+          <a class="gumb" href="rezervacija.html">Rezerviraj termin</a>
+          <a class="gumb obroba" href="cenik.html">Poglej cenik</a>
+        </div>
       </div>
-      <svg viewBox="0 0 320 260" aria-hidden="true" focusable="false">
-        <g fill="none" stroke-linecap="round" stroke-width="11">
-          <path stroke="#7d2e46" d="M18 20c70 30 40 110 100 140s90 20 120 84"/>
-          <path stroke="#a8455f" d="M48 14c70 32 44 104 102 134s88 20 118 82"/>
-          <path stroke="#cf7183" d="M80 12c66 32 46 96 102 124s86 22 112 78"/>
-          <path stroke="#e8a99f" d="M114 12c60 30 46 86 98 112s76 24 98 70"/>
-          <path stroke="#f3cdbd" d="M150 14c52 28 44 74 90 98s60 20 72 50"/>
-        </g>
-      </svg>
     </section>
-    <section class="stolpca">
-      <div>
-        <h2>Delovni čas</h2>
-        <table>
-          <tr><th scope="row">Ponedeljek–petek</th><td>8.00–19.00</td></tr>
-          <tr><th scope="row">Sobota</th><td>8.00–13.00</td></tr>
-          <tr><th scope="row">Nedelja in prazniki</th><td>zaprto</td></tr>
-        </table>
+
+    <div class="trak" aria-hidden="true">
+      <div><span>Žensko striženje</span><span>Moško striženje</span><span>Otroško striženje</span><span>Fen frizura</span><span>Barvanje narastka</span><span>Barvanje celih las</span><span>Prameni</span><span>Preliv</span><span>Globinska nega</span><span>Masaža lasišča</span><span data-ponovitev>Žensko striženje</span><span data-ponovitev>Moško striženje</span><span data-ponovitev>Otroško striženje</span><span data-ponovitev>Fen frizura</span><span data-ponovitev>Barvanje narastka</span><span data-ponovitev>Barvanje celih las</span><span data-ponovitev>Prameni</span><span data-ponovitev>Preliv</span><span data-ponovitev>Globinska nega</span><span data-ponovitev>Masaža lasišča</span></div>
+    </div>
+
+    <section>
+      <div class="napis" aria-hidden="true"><div>Čas samo za vas · Čas samo za vas</div></div>
+      <div class="sirina dvoje">
+        <div class="uvodnik razkrij">
+          <p class="nadnaslov">O salonu</p>
+          <h2>Majhen salon z veliko pozornosti</h2>
+        </div>
+        <p class="razkrij">Pemi Hairstyle je izmišljen salon, ki prikazuje, kako deluje spletno naročanje Na VRSTO. Stranka sama izbere storitev, frizerja in uro, salon pa termin vidi v svojem koledarju. Če ji je vseeno, kdo jo postriže, dobi prvega prostega.</p>
       </div>
-      <div>
-        <h2>Kako poteka obisk</h2>
-        <p>Izberete storitev, frizerja in uro. Če vam je vseeno, kdo vas postriže, dobite prvega prostega. Pred barvanjem se o odtenku pogovorimo na stolu, brez doplačila.</p>
+    </section>
+
+    <section class="sirina razdelek">
+      <div class="uvodnik razkrij">
+        <p class="nadnaslov">Storitve in cenik</p>
+        <h2>Izberite, kar potrebujete</h2>
+        <div class="crta"></div>
+      </div>
+      <ul class="kartice">
+        <li class="kartica razkrij">
+          <p class="vrsta">Striženje</p>
+          <h3>Žensko striženje</h3>
+          <p class="cena"><span>45 min</span> <strong>32 €</strong></p>
+        </li>
+        <li class="kartica razkrij">
+          <p class="vrsta">Striženje</p>
+          <h3>Moško striženje</h3>
+          <p class="cena"><span>30 min</span> <strong>19 €</strong></p>
+        </li>
+        <li class="kartica razkrij">
+          <p class="vrsta">Barvanje</p>
+          <h3>Barvanje narastka</h3>
+          <p class="cena"><span>90 min</span> <strong>45 €</strong></p>
+        </li>
+        <li class="kartica razkrij">
+          <p class="vrsta">Barvanje</p>
+          <h3>Prameni</h3>
+          <p class="cena"><span>150 min</span> <strong>79 €</strong></p>
+        </li>
+        <li class="kartica razkrij">
+          <p class="vrsta">Nega</p>
+          <h3>Globinska nega</h3>
+          <p class="cena"><span>30 min</span> <strong>18 €</strong></p>
+        </li>
+        <li class="kartica razkrij">
+          <p class="vrsta">Nega</p>
+          <h3>Masaža lasišča</h3>
+          <p class="cena"><span>30 min</span> <strong>16 €</strong></p>
+        </li>
+      </ul>
+      <div class="gumbi"><a class="gumb obroba" href="cenik.html">Vse storitve in cene</a></div>
+    </section>
+
+    <section class="sirina razdelek">
+      <div class="uvodnik razkrij">
+        <p class="nadnaslov">Ekipa</p>
+        <h2>Izberite svojo frizerko ali frizerja</h2>
+      </div>
+      <ul class="kartice ekipa">
+        <li class="kartica razkrij">
+          <span class="zacetnica" aria-hidden="true">M</span>
+          <h3>Maja</h3>
+          <p>Vse storitve</p>
+          <p class="cas">Pon–pet 8.00–15.00<br>Sob 8.00–13.00</p>
+        </li>
+        <li class="kartica razkrij">
+          <span class="zacetnica" aria-hidden="true">N</span>
+          <h3>Nina</h3>
+          <p>Žensko in otroško striženje, fen frizura, barvanje</p>
+          <p class="cas">Pon–pet 12.00–19.00</p>
+        </li>
+        <li class="kartica razkrij">
+          <span class="zacetnica" aria-hidden="true">T</span>
+          <h3>Tina</h3>
+          <p>Striženje, fen frizura in nega</p>
+          <p class="cas">Pon–pet 9.00–17.00</p>
+        </li>
+        <li class="kartica razkrij">
+          <span class="zacetnica" aria-hidden="true">L</span>
+          <h3>Luka</h3>
+          <p>Moško in otroško striženje, fen frizura</p>
+          <p class="cas">Tor–pet 10.00–18.00<br>Sob 8.00–13.00</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sirina razdelek">
+      <div class="rezervacija">
+        <div class="uvodnik razkrij">
+          <p class="nadnaslov">Rezervacija</p>
+          <h2>Vaš termin v štirih korakih</h2>
+          <ol class="koraki">
+            <li>Storitev</li>
+            <li>Frizer ali prvi prosti</li>
+            <li>Datum in ura</li>
+            <li>Vaši podatki</li>
+          </ol>
+          <p>Vpišite izmišljeno ime in številko, na primer Ana Testna, <span class="skupaj">+386 00 000 099</span>.</p>
+        </div>
+        <!-- The embed code, exactly as a real salon would paste it. -->
+        <div data-navrsto-salon="pemi-hairstyle-demo">
+          <a href="https://navrsto.apecek.si/rezerviraj/pemi-hairstyle-demo">Rezerviraj termin na strani Na VRSTO</a>
+        </div>
+        <script src="https://navrsto.apecek.si/vdelava/v1.js" async></script>
       </div>
     </section>
   </main>
   <footer>
-    <p><strong>Pemi Hairstyle (demo)</strong> ne obstaja. Imena, cene, naslov in telefonska številka so izmišljeni.</p>
-    <p>Stran ne uporablja piškotkov. Obrazec za rezervacijo prikaže sistem Na VRSTO.</p>
+    <div>
+      <div>
+        <p class="ime">Pemi <span class="zlato">Hairstyle</span> <small>(demo)</small></p>
+        <p>Izmišljena ulica 1, 0000 Primerovo</p>
+      </div>
+      <p>Pon–pet 8.00–19.00<br>Sob 8.00–13.00<br>Ned in prazniki zaprto</p>
+      <div class="opomba">
+        <p>Salon ne obstaja. Imena, cene, naslov in telefonska številka so izmišljeni.</p>
+        <p>Stran ne uporablja piškotkov. Rezervacije omogoča Na VRSTO.</p>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Obrazec za rezervacijo pri izmišljenem frizerskem salonu.">
+  <meta name="theme-color" content="#0b0b0c">
   <title>Rezervacija | Pemi Hairstyle (demo)</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="slog.css">
@@ -12,41 +13,67 @@
 <body>
   <p class="demo">DEMO: izmišljen salon za predstavitev sistema Na VRSTO. Ne vnašajte pravih podatkov.</p>
   <header>
-    <a class="ime" href="index.html">Pemi Hairstyle <span>(demo)</span></a>
+    <a class="ime" href="index.html">Pemi <span class="zlato">Hairstyle</span> <small>(demo)</small></a>
     <nav aria-label="Glavni meni">
       <ul>
         <li><a href="index.html">O salonu</a></li>
         <li><a href="cenik.html">Cenik</a></li>
         <li><a href="ekipa.html">Ekipa</a></li>
         <li><a href="kontakt.html">Kontakt</a></li>
-        <li><a class="gumb" href="rezervacija.html" aria-current="page">Rezerviraj termin</a></li>
+        <li><a class="gumb" href="rezervacija.html" aria-current="page">Rezerviraj</a></li>
       </ul>
     </nav>
   </header>
   <main>
-    <h1>Rezervacija termina</h1>
-    <p>Vpišite izmišljeno ime in številko, na primer Ana Testna, 00 000 099.</p>
-    <!-- The embed code, exactly as a real salon would paste it. -->
-    <div data-navrsto-salon="pemi-hairstyle-demo">
-      <a href="https://navrsto.apecek.si/rezerviraj/pemi-hairstyle-demo">Rezerviraj termin na strani Na VRSTO</a>
+    <div class="sirina stran">
+      <div class="rezervacija">
+        <div class="uvodnik">
+          <p class="nadnaslov">Rezervacija</p>
+          <h1>Vaš termin v štirih korakih</h1>
+          <ol class="koraki">
+            <li>Storitev</li>
+            <li>Frizer ali prvi prosti</li>
+            <li>Datum in ura</li>
+            <li>Vaši podatki</li>
+          </ol>
+          <p>Vpišite izmišljeno ime in številko, na primer Ana Testna, <span class="skupaj">+386 00 000 099</span>.</p>
+        </div>
+        <!-- The embed code, exactly as a real salon would paste it. -->
+        <div data-navrsto-salon="pemi-hairstyle-demo">
+          <a href="https://navrsto.apecek.si/rezerviraj/pemi-hairstyle-demo">Rezerviraj termin na strani Na VRSTO</a>
+        </div>
+        <script src="https://navrsto.apecek.si/vdelava/v1.js" async></script>
+      </div>
     </div>
-    <script src="https://navrsto.apecek.si/vdelava/v1.js" async></script>
   </main>
   <footer>
-    <p><strong>Pemi Hairstyle (demo)</strong> ne obstaja. Imena, cene, naslov in telefonska številka so izmišljeni.</p>
-    <p>Stran ne uporablja piškotkov. Obrazec za rezervacijo prikaže sistem Na VRSTO.</p>
+    <div>
+      <div>
+        <p class="ime">Pemi <span class="zlato">Hairstyle</span> <small>(demo)</small></p>
+        <p>Izmišljena ulica 1, 0000 Primerovo</p>
+      </div>
+      <p>Pon–pet 8.00–19.00<br>Sob 8.00–13.00<br>Ned in prazniki zaprto</p>
+      <div class="opomba">
+        <p>Salon ne obstaja. Imena, cene, naslov in telefonska številka so izmišljeni.</p>
+        <p>Stran ne uporablja piškotkov. Rezervacije omogoča Na VRSTO.</p>
+      </div>
+    </div>
   </footer>
   <script>
     // rezervacija.html?preizkus=1: a second form added after loading, to test the embed script.
     if (new URLSearchParams(location.search).get("preizkus") === "1") {
       setTimeout(function () {
         var section = document.createElement("section");
+        section.className = "rezervacija";
         var heading = document.createElement("h2");
         heading.textContent = "Preizkus: obrazec, dodan po nalaganju strani";
+        var intro = document.createElement("div");
+        intro.className = "uvodnik";
+        intro.append(heading);
         var form = document.createElement("div");
         form.setAttribute("data-navrsto-salon", "pemi-hairstyle-demo");
-        section.append(heading, form);
-        document.querySelector("main").append(section);
+        section.append(intro, form);
+        document.querySelector(".stran").append(section);
       }, 1000);
     }
   </script>
