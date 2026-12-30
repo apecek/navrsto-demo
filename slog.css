@@ -87,11 +87,14 @@ footer .opomba { font-size: .875rem; }
 /* Home: opening */
 .uvod { position: relative; overflow: hidden; overflow: clip; }
 .uvod .sirina { position: relative; display: grid; gap: 1.75rem; justify-items: start; padding-block: 3.5rem 5rem; }
-.uvod .sirina > :not(.krog) { position: relative; }
+.uvod .sirina > :not(.lasje) { position: relative; }
 .uvod h1 { font-size: clamp(2.5rem, 8vw, 7rem); line-height: 1; }
 .uvod h1 span { display: block; }
 .uvod p:not(.nadnaslov) { max-width: 35rem; font-size: 1.125rem; }
-.krog { position: absolute; top: .5rem; right: -9rem; width: 26rem; height: 26rem; opacity: .5; }
+/* Strands of hair. On narrow screens they hang below the text, beside the buttons, so that they never cross the heading. */
+.lasje { position: absolute; right: -1rem; bottom: 0; width: 11.5rem; height: 14rem; overflow: visible; fill: none; stroke: var(--zlata); stroke-linecap: round; }
+.lasje path { transform-box: view-box; transform-origin: 230px 0; vector-effect: non-scaling-stroke; }
+.lasje .zlat { stroke: var(--demo); stroke-dasharray: 180 60; }
 
 /* Home: strip of services */
 .trak { overflow: hidden; overflow: clip; padding: 1.25rem 0; border-block: 1px solid var(--rob); }
@@ -136,6 +139,11 @@ thead th { border: 0; color: var(--tiho); font-size: .875rem; }
 [data-navrsto-salon] { min-width: 0; padding: .625rem; border: 1px solid var(--rob); border-radius: 1.25rem; background: #fff; }
 [data-navrsto-salon] > a { display: block; padding: 1rem; color: #6b5525; font-weight: 700; }
 
+/* From here the buttons stand in one row, so the strands need room below it. */
+@media (min-width: 25rem) {
+  .uvod .sirina { padding-bottom: 9rem; }
+  .lasje { width: 7rem; height: 8.5rem; }
+}
 @media (min-width: 48rem) {
   .sirina, header, footer > div { padding-inline: 2rem; }
   header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: 1.5rem; }
@@ -146,7 +154,7 @@ thead th { border: 0; color: var(--tiho); font-size: .875rem; }
   footer > div { grid-template-columns: 2fr 1fr 2fr; }
   .stran { padding-block: 4.5rem 7rem; }
   .uvod .sirina { padding-block: 4.5rem 6rem; }
-  .krog { right: -2.5rem; }
+  .lasje { width: 11.5rem; height: 14rem; }
   .napis { padding-top: 7.5rem; }
   .napis div { padding-inline: 2rem; }
   .dvoje { grid-template-columns: 1fr 1fr; }
@@ -156,6 +164,7 @@ thead th { border: 0; color: var(--tiho); font-size: .875rem; }
   [data-navrsto-salon] { padding: 1.25rem; }
 }
 @media (min-width: 64rem) {
+  .lasje { top: -1.875rem; right: -1.25rem; bottom: auto; width: 28.75rem; height: 35rem; }
   .kartice:not(.ekipa) { grid-template-columns: repeat(3, 1fr); }
   .cenik { grid-template-columns: repeat(3, 1fr); align-items: start; }
   .cenik thead th { font-size: .8125rem; }
@@ -166,7 +175,8 @@ thead th { border: 0; color: var(--tiho); font-size: .875rem; }
 
 /* Motion. Everything above is the finished state, so without these rules nothing is hidden. */
 @keyframes vstop { from { opacity: 0; transform: translateY(2.5rem); } }
-@keyframes vrtenje { to { transform: rotate(360deg); } }
+@keyframes plapolanje { 0%, 100% { transform: rotate(-2.2deg) skewX(-3deg); } 50% { transform: rotate(2.4deg) skewX(3.5deg); } }
+@keyframes lesk { to { stroke-dashoffset: -240; } }
 @keyframes trak { to { transform: translateX(-50%); } }
 @keyframes drsenje { from { transform: translateX(6%); } to { transform: translateX(-45%); } }
 @keyframes rast { from { transform: scaleX(0); } }
@@ -175,7 +185,9 @@ thead th { border: 0; color: var(--tiho); font-size: .875rem; }
   .vstop:nth-child(3) { animation-delay: .1s; }
   .vstop:nth-child(4) { animation-delay: .25s; }
   .vstop:nth-child(5) { animation-delay: .35s; }
-  .krog { animation: vrtenje 60s linear infinite; }
+  /* Each strand has its own duration and delay in index.html. */
+  .lasje path { animation: plapolanje 7s ease-in-out infinite; }
+  .lasje .zlat { animation-name: plapolanje, lesk; animation-timing-function: ease-in-out, linear; }
   .trak > div { animation: trak 48s linear infinite; }
   .trak:hover > div { animation-play-state: paused; }
   /* `translate`, because the reveal below holds `transform`. */
