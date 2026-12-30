@@ -91,7 +91,7 @@ footer .opomba { font-size: .875rem; }
 .uvod h1 { font-size: clamp(2.5rem, 8vw, 7rem); line-height: 1; }
 .uvod h1 span { display: block; }
 .uvod p:not(.nadnaslov) { max-width: 35rem; font-size: 1.125rem; }
-/* Strands of hair. On narrow screens they hang below the text, beside the buttons, so that they never cross the heading. */
+/* Strands of hair: behind the text on a phone, beside the buttons on a tablet, right of the heading on a computer. */
 .lasje { position: absolute; right: -1rem; bottom: 0; width: 11.5rem; height: 14rem; overflow: visible; fill: none; stroke: var(--zlata); stroke-linecap: round; }
 .lasje path { transform-box: view-box; transform-origin: 230px 0; vector-effect: non-scaling-stroke; }
 .lasje .zlat { stroke: var(--demo); stroke-dasharray: 180 60; }
@@ -139,8 +139,15 @@ thead th { border: 0; color: var(--tiho); font-size: .875rem; }
 [data-navrsto-salon] { min-width: 0; padding: .625rem; border: 1px solid var(--rob); border-radius: 1.25rem; background: #fff; }
 [data-navrsto-salon] > a { display: block; padding: 1rem; color: #6b5525; font-weight: 700; }
 
-/* From here the buttons stand in one row, so the strands need room below it. */
-@media (min-width: 25rem) {
+@media (max-width: 39.99rem) {
+  .uvod .sirina { padding-bottom: 3rem; }
+  /* The mask fades the strands out before they reach the buttons or the edge of the screen. */
+  .lasje { top: 0; right: .75rem; bottom: auto; width: auto; height: 70%; opacity: .42; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 50%, transparent 92%); mask-image: linear-gradient(transparent, #000 14%, #000 50%, transparent 92%); }
+  .lasje path { opacity: 1 !important; }
+  /* An edge in the colour of the page keeps the strands off the letters. A filter, because a text-shadow would cover the line above. */
+  .uvod :is(h1, p) { filter: drop-shadow(0 0 1px var(--ozadje)) drop-shadow(0 0 1px var(--ozadje)) drop-shadow(0 0 1px var(--ozadje)) drop-shadow(0 0 1px var(--ozadje)) drop-shadow(0 0 1px var(--ozadje)) drop-shadow(0 0 1px var(--ozadje)) drop-shadow(0 0 2px var(--ozadje)); }
+}
+@media (min-width: 40rem) {
   .uvod .sirina { padding-bottom: 9rem; }
   .lasje { width: 7rem; height: 8.5rem; }
 }
@@ -204,4 +211,8 @@ thead th { border: 0; color: var(--tiho); font-size: .875rem; }
   /* A strip that stands still shows every service once. */
   .trak > div { flex-wrap: wrap; justify-content: center; width: auto; }
   .trak [data-ponovitev] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 39.99rem) {
+  /* Without the moving gleam the gaps would only look like broken strands. */
+  .lasje .zlat { stroke-dasharray: none; }
 }
