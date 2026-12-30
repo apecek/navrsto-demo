@@ -143,7 +143,6 @@ thead th { border: 0; color: var(--tiho); font-size: .875rem; }
   .uvod .sirina { padding-bottom: 3rem; }
   /* The mask fades the strands out before they reach the buttons or the edge of the screen. */
   .lasje { top: 0; right: .75rem; bottom: auto; width: auto; height: 70%; opacity: .42; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 50%, transparent 92%); mask-image: linear-gradient(transparent, #000 14%, #000 50%, transparent 92%); }
-  .lasje path { opacity: 1 !important; }
   /* An edge in the colour of the page keeps the strands off the letters. A filter, because a text-shadow would cover the line above. */
   .uvod :is(h1, p) { filter: drop-shadow(0 0 1px var(--ozadje)) drop-shadow(0 0 1px var(--ozadje)) drop-shadow(0 0 1px var(--ozadje)) drop-shadow(0 0 1px var(--ozadje)) drop-shadow(0 0 1px var(--ozadje)) drop-shadow(0 0 1px var(--ozadje)) drop-shadow(0 0 2px var(--ozadje)); }
 }
@@ -182,6 +181,9 @@ thead th { border: 0; color: var(--tiho); font-size: .875rem; }
 
 /* Motion. Everything above is the finished state, so without these rules nothing is hidden. */
 @keyframes vstop { from { opacity: 0; transform: translateY(2.5rem); } }
+@keyframes prikaz { from { opacity: 0; } }
+@keyframes dihanje { 0%, 100% { opacity: .25; } 50% { opacity: .6; } }
+@keyframes dihanje-zlat { 0%, 100% { opacity: .35; } 50% { opacity: .75; } }
 @keyframes plapolanje { 0%, 100% { transform: rotate(-2.2deg) skewX(-3deg); } 50% { transform: rotate(2.4deg) skewX(3.5deg); } }
 @keyframes lesk { to { stroke-dashoffset: -240; } }
 @keyframes trak { to { transform: translateX(-50%); } }
@@ -205,14 +207,30 @@ thead th { border: 0; color: var(--tiho); font-size: .875rem; }
     .napis div { animation: drsenje linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
   }
 }
+@media (prefers-reduced-motion: no-preference) and (max-width: 39.99rem) {
+  .lasje path { opacity: 1 !important; }
+}
+/* Reduced motion: nothing changes its place or size, things only fade. */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after { animation: none !important; transition: none !important; }
+  *, ::before, ::after { transition: none !important; }
+  .vstop { animation: prikaz .9s ease both; }
+  .vstop:nth-child(3) { animation-delay: .1s; }
+  .vstop:nth-child(4) { animation-delay: .25s; }
+  .vstop:nth-child(5) { animation-delay: .35s; }
+  /* The strands breathe, each with its own duration (6-9 s) and delay from index.html. */
+  .lasje path { animation: dihanje 7s ease-in-out infinite; }
+  .lasje .zlat { animation-name: dihanje-zlat; }
   .kartica:hover { border-color: var(--zlata); }
   /* A strip that stands still shows every service once. */
   .trak > div { flex-wrap: wrap; justify-content: center; width: auto; }
   .trak [data-ponovitev] { display: none; }
+  @supports (animation-timeline: view()) {
+    .razkrij { animation: prikaz linear both; animation-timeline: view(); animation-range: entry 0px entry 140px; }
+  }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 39.99rem) {
+  /* The strands set their own opacity here, so the drawing as a whole is not faded again. */
+  .lasje { opacity: 1; }
   /* Without the moving gleam the gaps would only look like broken strands. */
   .lasje .zlat { stroke-dasharray: none; }
 }
